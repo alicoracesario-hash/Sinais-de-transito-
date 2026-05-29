@@ -1,0 +1,255 @@
+<!DOCTYPE html>
+<html lang="pt">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>App Carta de Condução</title>
+    <style>
+        :root {
+            --primary-color: #0056b3;
+            --bg-color: #f4f7f6;
+            --text-color: #333;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            margin: 0;
+            padding: 0;
+            background-color: var(--bg-color);
+            color: var(--text-color);
+        }
+
+        header {
+            background-color: var(--primary-color);
+            color: white;
+            padding: 20px;
+            text-align: center;
+        }
+
+        nav {
+            display: flex;
+            background-color: #ddd;
+            justify-content: space-around;
+        }
+
+        nav button {
+            flex: 1;
+            padding: 15px;
+            border: none;
+            background: none;
+            font-size: 16px;
+            font-weight: bold;
+            cursor: pointer;
+            transition: background 0.3s;
+        }
+
+        nav button:hover {
+            background-color: #ccc;
+        }
+
+        nav button.active {
+            background-color: white;
+            border-bottom: 3px solid var(--primary-color);
+        }
+
+        main {
+            padding: 20px;
+            max-width: 800px;
+            margin: 0 auto;
+        }
+
+        .tab-content {
+            display: none;
+            background: white;
+            padding: 20px;
+            border-radius: 8px;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+        }
+
+        .tab-content.active {
+            display: block;
+        }
+
+        /* Sinais de Trânsito */
+        .sinais-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(120px, 1fr));
+            gap: 15px;
+            text-align: center;
+        }
+
+        .sinal-card {
+            border: 1px solid #eee;
+            padding: 15px;
+            border-radius: 8px;
+            font-size: 14px;
+        }
+
+        .sinal-icone {
+            font-size: 40px;
+            margin-bottom: 10px;
+        }
+
+        /* Exame Teórico */
+        .pergunta {
+            margin-bottom: 20px;
+        }
+
+        .opcoes button {
+            display: block;
+            width: 100%;
+            padding: 10px;
+            margin-bottom: 10px;
+            border: 1px solid #ccc;
+            background: #f9f9f9;
+            border-radius: 5px;
+            cursor: pointer;
+            text-align: left;
+        }
+
+        .opcoes button:hover {
+            background: #eee;
+        }
+
+        #resultado-teorico {
+            font-weight: bold;
+            margin-top: 15px;
+        }
+
+        /* Exame Prático */
+        .checklist-item {
+            display: flex;
+            align-items: center;
+            margin-bottom: 15px;
+            font-size: 16px;
+        }
+
+        .checklist-item input {
+            margin-right: 15px;
+            width: 20px;
+            height: 20px;
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        <h1>🚗 App Carta de Condução</h1>
+        <p>A tua ferramenta de estudo para passar à primeira!</p>
+    </header>
+
+    <nav>
+        <button class="tab-link active" onclick="abrirAba(event, 'sinais')">Sinais</button>
+        <button class="tab-link" onclick="abrirAba(event, 'teorico')">Teórico</button>
+        <button class="tab-link" onclick="abrirAba(event, 'pratico')">Prático</button>
+    </nav>
+
+    <main>
+        <section id="sinais" class="tab-content active">
+            <h2>Ícones de Trânsito</h2>
+            <div class="sinais-grid">
+                <div class="sinal-card">
+                    <div class="sinal-icone">🛑</div>
+                    <div>Paragem Obrigatória (STOP)</div>
+                </div>
+                <div class="sinal-card">
+                    <div class="sinal-icone">⛔</div>
+                    <div>Sentido Proibido</div>
+                </div>
+                <div class="sinal-card">
+                    <div class="sinal-icone">⚠️</div>
+                    <div>Perigo Geral</div>
+                </div>
+                <div class="sinal-card">
+                    <div class="sinal-icone">🅿️</div>
+                    <div>Parque de Estacionamento</div>
+                </div>
+                <div class="sinal-card">
+                    <div class="sinal-icone">🚸</div>
+                    <div>Passagem de Peões</div>
+                </div>
+                <div class="sinal-card">
+                    <div class="sinal-icone">🚦</div>
+                    <div>Semáforos</div>
+                </div>
+            </div>
+        </section>
+
+        <section id="teorico" class="tab-content">
+            <h2>Simulador de Exame Teórico</h2>
+            <div class="pergunta">
+                <h3>1. O que deves fazer ao ver um sinal de STOP?</h3>
+                <div class="opcoes">
+                    <button onclick="verificarResposta(false)">A) Abrandar e passar se não vier ninguém.</button>
+                    <button onclick="verificarResposta(true)">B) Parar completamente o veículo, ceder a passagem e avançar apenas quando for seguro.</button>
+                    <button onclick="verificarResposta(false)">C) Acelerar para passar rapidamente.</button>
+                </div>
+            </div>
+            <div id="resultado-teorico"></div>
+        </section>
+
+        <section id="pratico" class="tab-content">
+            <h2>Checklist do Exame Prático</h2>
+            <p>Verifica os passos essenciais antes de iniciar a marcha do veículo:</p>
+            
+            <div class="checklist">
+                <label class="checklist-item">
+                    <input type="checkbox"> Ajustar o banco e o encosto de cabeça.
+                </label>
+                <label class="checklist-item">
+                    <input type="checkbox"> Ajustar os espelhos retrovisores (interior e laterais).
+                </label>
+                <label class="checklist-item">
+                    <input type="checkbox"> Colocar o cinto de segurança.
+                </label>
+                <label class="checklist-item">
+                    <input type="checkbox"> Certificar que as portas estão bem fechadas.
+                </label>
+                <label class="checklist-item">
+                    <input type="checkbox"> Verificar se a mudança está em ponto morto (ou P em automáticos) antes de ligar o motor.
+                </label>
+                <label class="checklist-item">
+                    <input type="checkbox"> Ligar o pisca antes de iniciar a manobra.
+                </label>
+                <label class="checklist-item">
+                    <input type="checkbox"> Destravar o travão de mão.
+                </label>
+            </div>
+        </section>
+    </main>
+
+    <script>
+        // Função para alternar entre as abas do aplicativo
+        function abrirAba(evento, nomeAba) {
+            // Esconde todo o conteúdo das abas
+            let conteudos = document.getElementsByClassName("tab-content");
+            for (let i = 0; i < conteudos.length; i++) {
+                conteudos[i].classList.remove("active");
+            }
+
+            // Remove a classe 'active' de todos os botões de navegação
+            let botoes = document.getElementsByClassName("tab-link");
+            for (let i = 0; i < botoes.length; i++) {
+                botoes[i].classList.remove("active");
+            }
+
+            // Mostra a aba atual e adiciona a classe 'active' ao botão clicado
+            document.getElementById(nomeAba).classList.add("active");
+            evento.currentTarget.classList.add("active");
+        }
+
+        // Função para verificar a resposta do exame teórico
+        function verificarResposta(estaCorreta) {
+            let resultadoDiv = document.getElementById("resultado-teorico");
+            if (estaCorreta) {
+                resultadoDiv.style.color = "green";
+                resultadoDiv.innerHTML = "✅ Resposta Correta! Muito bem.";
+            } else {
+                resultadoDiv.style.color = "red";
+                resultadoDiv.innerHTML = "❌ Resposta Incorreta. Tenta novamente!";
+            }
+        }
+    </script>
+
+</body>
+</html>
